@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Things worth finding.</title>
+  <title>UM BOM OLHAR PARA COISAS BOAS.</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { background-color: #080808; color: #f5f5f5; padding: 24px 16px; max-width: 600px; margin: 0 auto; }
-    header { margin-bottom: 24px; }
-    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
-    .subtitle { color: #888888; font-size: 14px; line-height: 1.4; margin-bottom: 20px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn { background-color: #1c1c1c; color: #999999; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; }
+    header { margin-bottom: 20px; }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 10px; }
+    .subtitle { color: #888888; font-size: 14px; line-height: 1.45; margin-bottom: 18px; }
+    
+    /* Barra de categorias em 1 linha deslizável */
+    .filters { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; -ms-overflow-style: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn { flex: 0 0 auto; background-color: #1c1c1c; color: #999999; border: none; padding: 7px 14px; border-radius: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; }
     .filter-btn.active { background-color: #ffffff; color: #000000; }
+
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
     .card.hidden { display: none; }
     .img-box { width: 100%; aspect-ratio: 1 / 1; background-color: #161616; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
     .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-title { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 3px; }
-    .card-cat { font-size: 11px; color: #777777; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .card-title { font-size: 15px; font-weight: 700; color: #ffffff; margin-bottom: 3px; }
+    .card-cat { font-size: 10px; color: #777777; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
     .card-desc { font-size: 12px; color: #aaaaaa; line-height: 1.3; margin-bottom: 8px; }
     .card-link { font-size: 11px; font-weight: 600; color: #dddddd; letter-spacing: 0.5px; text-transform: uppercase; margin-top: auto; }
     footer { margin-top: 48px; text-align: center; font-size: 11px; color: #555555; letter-spacing: 1px; text-transform: uppercase; }
@@ -28,66 +32,68 @@
 <body>
 
   <header>
-    <h1>Things worth finding.</h1>
-    <p class="subtitle">Uma seleção de produtos, acessórios e coisas interessantes.</p>
+    <h1>UM BOM OLHAR PARA COISAS BOAS.</h1>
+    <p class="subtitle">Uma coleção de coisas que encontrei. Resolvi começar a guardar por aqui pra você encontrar também. Ainda tem muita coisa vindo.</p>
     <div class="filters">
-      <button class="filter-btn active" onclick="filtrar('all', this)">ALL</button>
-      <button class="filter-btn" onclick="filtrar('style', this)">STYLE</button>
-      <button class="filter-btn" onclick="filtrar('gaming', this)">GAMING</button>
-      <button class="filter-btn" onclick="filtrar('tech', this)">TECH</button>
-      <button class="filter-btn" onclick="filtrar('lifestyle', this)">LIFESTYLE</button>
+      <button class="filter-btn active" onclick="filtrar('all', this)">TUDO</button>
+      <button class="filter-btn" onclick="filtrar('camisas', this)">CAMISAS</button>
+      <button class="filter-btn" onclick="filtrar('calcas', this)">CALÇAS</button>
+      <button class="filter-btn" onclick="filtrar('moletom', this)">MOLETOM</button>
+      <button class="filter-btn" onclick="filtrar('tenis', this)">TÊNIS</button>
+      <button class="filter-btn" onclick="filtrar('acessorios', this)">ACESSÓRIOS</button>
+      <button class="filter-btn" onclick="filtrar('outros', this)">OUTROS</button>
     </div>
   </header>
 
   <main class="grid" id="vitrine">
 
     <!-- PRODUTO 01 -->
-    <a href="COLE_SEU_LINK_DA_SHOPEE_AQUI" target="_blank" class="card" data-cat="style">
+    <a href="COLE_SEU_LINK_AQUI" target="_blank" class="card" data-cat="camisas">
       <div class="img-box">
-        <img src="https://unsplash.com" alt="Produto">
+        <img src="camisa01.jpg" alt="Produto">
       </div>
-      <div class="card-title">01 / Utility bag</div>
-      <div class="card-cat">STYLE · Acessórios</div>
-      <div class="card-desc">Design simples para o dia a dia.</div>
-      <div class="card-link">VIEW ITEM ↗</div>
+      <div class="card-title">01 / Camiseta Boxy</div>
+      <div class="card-cat">CAMISAS · SHOPEE</div>
+      <div class="card-desc">Modelagem larga, algodão pesado.</div>
+      <div class="card-link">VER PEÇA ↗</div>
     </a>
 
     <!-- PRODUTO 02 -->
-    <a href="COLE_SEU_LINK_DA_SHOPEE_AQUI" target="_blank" class="card" data-cat="gaming">
+    <a href="COLE_SEU_LINK_AQUI" target="_blank" class="card" data-cat="calcas">
       <div class="img-box">
-        <img src="https://unsplash.com" alt="Produto">
+        <img src="calca01.jpg" alt="Produto">
       </div>
-      <div class="card-title">02 / Mechanical</div>
-      <div class="card-cat">GAMING · Setup</div>
-      <div class="card-desc">Um acessório para seu setup.</div>
-      <div class="card-link">VIEW ITEM ↗</div>
+      <div class="card-title">02 / Calça Baggy</div>
+      <div class="card-cat">CALÇAS · SHEIN</div>
+      <div class="card-desc">Caimento reto e bolsos utilitários.</div>
+      <div class="card-link">VER PEÇA ↗</div>
     </a>
 
     <!-- PRODUTO 03 -->
-    <a href="COLE_SEU_LINK_DA_SHOPEE_AQUI" target="_blank" class="card" data-cat="tech">
+    <a href="COLE_SEU_LINK_AQUI" target="_blank" class="card" data-cat="tenis">
       <div class="img-box">
-        <img src="https://unsplash.com" alt="Produto">
+        <img src="tenis01.jpg" alt="Produto">
       </div>
-      <div class="card-title">03 / Audio</div>
-      <div class="card-cat">TECH · Áudio</div>
-      <div class="card-desc">Design discreto e funcional.</div>
-      <div class="card-link">VIEW ITEM ↗</div>
+      <div class="card-title">03 / Sneaker Chunky</div>
+      <div class="card-cat">TÊNIS · SHOPEE</div>
+      <div class="card-desc">Visual robusto e confortável.</div>
+      <div class="card-link">VER PEÇA ↗</div>
     </a>
 
     <!-- PRODUTO 04 -->
-    <a href="COLE_SEU_LINK_DA_SHOPEE_AQUI" target="_blank" class="card" data-cat="style">
+    <a href="COLE_SEU_LINK_AQUI" target="_blank" class="card" data-cat="acessorios">
       <div class="img-box">
-        <img src="https://unsplash.com" alt="Produto">
+        <img src="bag01.jpg" alt="Produto">
       </div>
-      <div class="card-title">04 / Essential</div>
-      <div class="card-cat">STYLE · Relógios</div>
-      <div class="card-desc">Um clássico minimalista.</div>
-      <div class="card-link">VIEW ITEM ↗</div>
+      <div class="card-title">04 / Shoulder Bag</div>
+      <div class="card-cat">ACESSÓRIOS · SHEIN</div>
+      <div class="card-desc">Compacta para o dia a dia.</div>
+      <div class="card-link">VER PEÇA ↗</div>
     </a>
 
   </main>
 
-  <footer>VOID / CURATED SELECTION</footer>
+  <footer>JSHOP / CURADORIA DE ACHADOS</footer>
 
   <script>
     function filtrar(categoria, botao) {
