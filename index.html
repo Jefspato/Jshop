@@ -215,8 +215,22 @@
   </main>
 
   <footer>JSHOP / CURADORIA DE ACHADOS</footer>
-
+    
   <script>
+    // Embaralha todos os produtos toda vez que a página abre
+    window.addEventListener('DOMContentLoaded', () => {
+      const vitrine = document.getElementById('vitrine');
+      const cards = Array.from(vitrine.children);
+
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+
+      cards.forEach(card => vitrine.appendChild(card));
+    });
+
+    // Filtro das categorias
     function filtrar(categoria, botao) {
       document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
       botao.classList.add('active');
